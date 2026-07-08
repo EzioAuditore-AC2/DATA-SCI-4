@@ -1,0 +1,11 @@
+rfdetr[train,loggers]
+roboflow
+supervision
+pycocotools
+opencv-python-headless
+matplotlib
+pandas
+numpy
+pyyaml
+tqdm
+pillow

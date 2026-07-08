@@ -1,0 +1,30 @@
+# Example configuration for RF-DETR cacao disease detection
+
+roboflow:
+  format: coco
+  output_dir: data
+
+training:
+  dataset_dir: data/YOUR_DOWNLOADED_DATASET_FOLDER
+  output_dir: runs/rfdetr_cacao_small
+  model_size: small   # options: nano, small, medium, base, large
+  epochs: 50
+  batch_size: 16      # A100: 16; T4: 4
+  grad_accum_steps: 1 # A100: 1; T4: 4
+  lr: 0.0001
+  device: cuda
+  eval_interval: 5
+  checkpoint_interval: 10
+  early_stopping: true
+  early_stopping_patience: 10
+
+evaluation:
+  checkpoint: runs/rfdetr_cacao_small/checkpoint_best_total.pth
+  output_dir: results/metrics
+  confidence_threshold: 0.50
+  iou_threshold: 0.50
+
+prediction:
+  output_dir: results/predictions
+  threshold: 0.50
+  num_samples: 10
